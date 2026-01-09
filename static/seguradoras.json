@@ -1,0 +1,590 @@
+{
+  "atualizacao": "setembro de 2025",
+  "colunas": {
+    "sra": {
+      "lataria": "Lataria/Pintura/Martelinho",
+      "parachoque": "Parachoque",
+      "roda": "Roda/Pneus"
+    },
+    "vidros": {
+      "teto": "Teto Solar",
+      "logomarca": "Logomarca"
+    },
+    "carroReserva": {
+      "automatico": "Carro Reserva Automático",
+      "pane": "Carro Reserva Pane"
+    },
+    "reboque": {
+      "limite": "Limite Usos Guincho",
+      "taxi": "Taxi",
+      "chaveiro": "Chaveiro",
+      "hotel": "Hotel"
+    },
+    "vendas": {
+      "sigas": "Disponível para contratar no SIGAS?"
+    }
+  },
+  "seguradoras": [
+    {
+      "nome": "TOKIO (Auto 7)",
+      "sraLataria": {
+        "valor": "R$1.000,00 (Lataria e Pintura) R$15.000,00 (Martelinho)",
+        "detalhes": "Guia de Serviços 07 de Junho/2025<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "Troca ou reparo até R$15.000,00 (Contratar Troca Parachoque/Martelinho)",
+        "detalhes": "Guia de Serviços 07 de Junho/2025<br>Indisponível quando para-choque de metal cromado ou pintado<br>Uso máximo 01 vez por vg"
+      },
+      "sraRoda": {
+        "valor": "R$15.000,00",
+        "detalhes": "Guia de Serviços 07 de Junho/2025<br>Uso máximo 01 vez por vg"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidros Completos",
+        "detalhes": "Guia de Serviços 07 de Junho/2025<br>Limite Máximo R$15.000,00 e 02 vezes por vg"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Logomarca",
+        "detalhes": "Guia de Serviços 07 de Junho/2025"
+      },
+      "crAutomatico": {
+        "valor": "Contratar Tipo Executivo – L",
+        "detalhes": "Guia de Serviços 07 de Junho/2025<br>Exemplo: Toyota Corolla GLI 1.8/Chevrolet Cruze 1.8"
+      },
+      "crPane": {
+        "valor": "Contratar Assistência VIP - Até 02 Dias",
+        "detalhes": "Condições Gerais 07 de Junho/2025<br>Para a utilização do serviço é necessário ter ocorrido a utilização do reboque da Assistência, ou a confirmação da pane pela oficina por meio do envio do orçamento dos reparos via fax ou e-mail."
+      },
+      "reboqueLimite": {
+        "valor": "Sinistro uso livre<br>Plano Completo: 3x pane<br>Plano VIP: 5x pane",
+        "detalhes": "Condições Gerais 07 de Junho/2025<br>Sinistro uso livre<br>Plano Completo até 03 vezes quando for pane por vg<br>Plano VIP até 05 vezes quando for pane por vg"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "HDI (431 Auto Perfil)",
+      "sraLataria": {
+        "valor": "R$900,00",
+        "detalhes": "Condições Gerais 15/07/2025<br>Reparo Abaixo da Franquia"
+      },
+      "sraParachoque": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "sraRoda": {
+        "valor": "Troca por um item novo",
+        "detalhes": "Condições Gerais 15/07/2025<br>Proteção Contra Buracos<br>A HDI Seguros garante a troca dos itens danificados relacionado aos danos a parede lateral do pneu, roda e suspensão, ocasionados por impactos acidentais contra objetos cortantes e/ou contundentes, tais como guias, blocos de sinalização de pista, buracos, desníveis acentuados de pontes, pedras e vidros"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Teto Solar",
+        "detalhes": "Contratar Cobertura Adicional Teto Solar"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Logomarca",
+        "detalhes": "Contratar Cobertura Adicional Logomarca"
+      },
+      "crAutomatico": {
+        "valor": "Contratar CR Automático",
+        "detalhes": "Contratar Categoria CR Automático"
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "Plano Essencial: 2x todos os eventos<br>Plano Especial: 2x todos os eventos<br>Plano VIP: 3x todos os eventos",
+        "detalhes": "Condições Gerais 15/07/2025<br>Plano Essencial: 02x/vg (200km ou R$300/evento e R$600 por vg)<br>Plano Especial: 02x/vg (600km ou R$350/evento e R$700 por vg)<br>Plano VIP: 03x/vg (KM Ilimitado ou R$400/evento e R$1.200 por vg)"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "ALLIANZ (Individual)",
+      "sraLataria": {
+        "valor": "R$1.000,00",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Vidros 03<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.000,00",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Vidros 03<br>Uso máximo 01 vez por vg<br>Apenas Reparo"
+      },
+      "sraRoda": {
+        "valor": "Troca por um item novo",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Vidros 03<br>Caso haja a necessidade de troca de peças, desde que os danos sejam provenientes de um mesmo evento, o limite será de 01 (uma) unidade de cada peça por vigência: pneu, roda, amortecedor, mola (feixe ou helicoidal), braço oscilante, pivô e barra estabilizadora."
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Plano Vidros 03",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Vidros 03"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Plano Vidros 04",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Vidros 04"
+      },
+      "crAutomatico": {
+        "valor": "Contratar Tipo de Carro Intermediário/Superior",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Categorias;<br>Básico: modelo popular compacto com ar-condicionado e câmbio manual.<br>Intermediário: modelo intermediário com ar-condicionado e câmbio automático.<br>Superior: modelo SUV com ar-condicionado e câmbio automático."
+      },
+      "crPane": {
+        "valor": "Contratar Plano Assistência 03 - Até 03 Dias",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Caso a garantia de reboque tenha sido fornecida pela Allianz, em razão de pane mecânica, e o segurado necessite remover o veículo para uma oficina ou base do reboque, fica garantida até 3 diárias de um veículo substituto."
+      },
+      "reboqueLimite": {
+        "valor": "Plano Assistência 01: 3x todos os eventos<br>Plano Assistência 02: 4x todos os eventos<br>Plano Assistência 03: 5x todos os eventos",
+        "detalhes": "Condições Gerais Segurado Auto - 07/2025<br>Plano Assistência 01: 03x/vg(200km e R$100/evento e R$300 por vg)<br>Plano Assistência 02: 04x/vg(500km e R$150/evento e R$600 por vg)<br>Plano Assistência 03: 05x/vg(km ilimitado e R$200/evento e R$1.000 por vg)"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "MAPFRE (231)",
+      "sraLataria": {
+        "valor": "R$1.000,00",
+        "detalhes": "Serviço de Reparo e Arranhões na Pintura (SRA)<br>Vidros Top Plus<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.000,00",
+        "detalhes": "Serviço de Reparo e Arranhões na Pintura (SRA)<br>Vidros Top Plus<br>Uso máximo 01 vez por vg<br>Apenas Reparo"
+      },
+      "sraRoda": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidros Top Plus",
+        "detalhes": "Condições Contratuais – Seguro de Automóvel – Processo SUSEP nº 15414.100326/2004-83 – versão 39.0<br>Limite Máximo R$15.000,00 e 01 peça por vg"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Logomarca",
+        "detalhes": "Condições Contratuais – Seguro de Automóvel – Processo SUSEP nº 15414.100326/2004-83 – versão 39.0"
+      },
+      "crAutomatico": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "05x todos os eventos",
+        "detalhes": "Manual Assistência AutoMais Veículo<br>27-08-2024"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "YELUM (Auto Perfil)",
+      "sraLataria": {
+        "valor": "R$1.000,00",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.000,00",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Uso máximo 01 vez por vg<br>Apenas Reparo"
+      },
+      "sraRoda": {
+        "valor": "Troca por um item novo",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>PROTEÇÃO DE RODA E PNEU<br>Se contratada a cobertura, mediante pagamento do prêmio adicional correspondente, a Yelum Seguradora garante a troca dos itens danificados relacionado aos danos a parede lateral do pneu, roda e suspensão, ocasionados por impactos acidentais contra objetos cortantes e/ou contundentes, tais como guias, blocos de sinalização de pista, buracos, desníveis acentuados de pontes, pedras e vidros."
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Teto Solar",
+        "detalhes": "Contratar Cobertura Adicional Teto Solar."
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Vidros Livre Escolha",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Quando contratada exclusivamente uma das cláusulas de Vidros com opção de LIVRE ESCOLHA, o atendimento será efetuado no local de preferência e de livre escolha do segurado<br>Contratar Vidros Livre Escolha."
+      },
+      "crAutomatico": {
+        "valor": "Contratar Tipo Luxo/Executivo",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Executivo/Luxo: veículos de passeio tipo sedan, 4 portas, com motor 1.8 ou superior, ar-condicionado, direção hidráulica, câmbio automático, travas e vidros elétricos, entre outros opcionais."
+      },
+      "crPane": {
+        "valor": "Contratar Assistência Superior- Até 10 Dias",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Ocorrendo pane em que o veículo segurado fique impossibilitado de se locomover por seus próprios meios por mais de 3 (três) dias, será garantido ao Segurado um carro reserva de padrão Básico, equipado com ar-condicionado, direção hidráulica e air-bag, de acordo com a disponibilidade das locadoras na região da ocorrência ou de domicílio do Segurado, por um período de até 10 dias. Para a concessão deste serviço, é imprescindível que o Segurado se utilize dos serviços de Socorro ou Reboque após pane, e que o conserto do veículo segurado, demore mais que 3 (três) dias para ser efetuado. O orçamento para conserto deve ser enviado à Seguradora, contendo a informação sobre prazo estimado para reparo."
+      },
+      "reboqueLimite": {
+        "valor": "Sinistro uso livre<br>Plano BÁSICO: 2x pane<br>Plano INTERMEDIÁRIO: 3x pane<br>Plano SUPERIOR: 5x pane",
+        "detalhes": "Manual do Segurado Yelum Jul2025 > Julho 2025.PDF JULHO 2025<br>Pane;<br>Plano BÁSICO: 02x/vg (300km ou R$240/evento e R$480 por vg)<br>Plano INTERMEDIÁRIO: 03x/vg (500km ou R$320/evento e R$960 por vg)<br>Plano SUPERIOR: 05x/vg (1000km ou R$400/evento e R$2000 por vg)"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "ALIRO (Auto M)",
+      "sraLataria": {
+        "valor": "R$1.000,00",
+        "detalhes": "Manual do Segurado Aliro_Jul2025 - 7/2025<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.000,00",
+        "detalhes": "Manual do Segurado Aliro_Jul2025 - 7/2025<br>Uso máximo 01 vez por vg<br>Apenas Reparo"
+      },
+      "sraRoda": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosTeto": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosLogomarca": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "crAutomatico": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "Plano P: 3x todos os eventos<br>Plano M: 4x todos os eventos<br>Plano G: 06x todos os eventos",
+        "detalhes": "Manual do Segurado Aliro_Jul2025 - 7/2025<br>Pane;<br>Plano P: 03x/vg (200Km ou R$100/evento e R$300 por vg)<br>Plano M: 04x/vg (200km ou R$100/evento e R$400 por vg)<br>Plano G: 06x/vg (400km ou R$100/evento e R$600 por vg)"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Não, sem customizações",
+        "detalhes": "Não, sem customizações"
+      }
+    },
+    {
+      "nome": "ZURICH (531 e 31)",
+      "sraLataria": {
+        "valor": "Pequenos Reparos: R$1.000,00<br>Pequenos Reparos Premium: R$1.500,00",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Pequenos Reparos: R$1.000,00<br>Pequenos Reparos Premium: R$1.500,00<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "Troca até R$15.000,00 e Reparo até R1.500,00(Contratar Pequenos Reparos Premium)",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Até R$ 15.000,00 quando houver necessidade técnica de substituir para-choque, grade de para-choque, grade de radiador e/ou ponteiras/polainas, incluindo peças, itens complementares e mão de obra, sendo que em oficina não referenciada esse limite cai para R$ 1.500,00 apenas para mão de obra; e até R$ 1.500,00 quando não houver necessidade de substituição dessas peças, abrangendo itens complementares e mão de obra, reduzindo-se para R$ 580,00 em oficinas não referenciadas."
+      },
+      "sraRoda": {
+        "valor": "Troca por um item novo",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>A cobertura adicional de **Pneu e Roda**, disponível para contratação junto às coberturas nº 72 (Vidros Completo) e nº 73 (Vidros Vip), garante até o limite máximo fixado na apólice a reposição de pneus, rodas e peças da suspensão do veículo segurado em caso de impactos acidentais contra objetos como guias, blocos de sinalização, buracos, desníveis ou pedras. A cobertura inclui a troca de pneus em caso de ruptura, rasgo ou deformação da parede lateral (sem consertos laterais em veículos de passeio por questões de segurança), a troca de rodas em situações de trincas, rachaduras, deformações, empenamentos ou quebras, a substituição de itens da suspensão danificados (amortecedor, mola, braço oscilante, pivô e barra estabilizadora) e o reparo da pintura das rodas em pequenos arranhões causados por contato com guias ou meio-fio. Estão cobertos apenas danos decorrentes de um mesmo evento, e a substituição da peça será realizada somente quando não houver danos à lataria que impeçam seu encaixe."
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Cobertura Vidros VIP + Teto Solar",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Precisa contratar Vidros VIP para habilitar Teto Solar"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Logomarca",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Precisa contratar Vidros VIP para habilitar Logomarca"
+      },
+      "crAutomatico": {
+        "valor": "Contratar Carro reserva Executivo/Automático",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Cobertura N.º 87<br>Cobertura N.º 88<br>Cobertura N.º 89<br>Contratar no SIGAS como Executivo<br>Contratar no Portal Corretor como Automático"
+      },
+      "crPane": {
+        "valor": "Contratar Assistência Completo ou Vip - Até 02 dias",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>A cobertura adicional de **Carro Reserva em Caso de Pane Mecânica ou Elétrica**, disponível para contratação nos planos **Completo (Cláusula 82)** e **Vip (Cláusula 83)**, garante ao segurado, em caso de pane no veículo, o fornecimento de aluguel de carro popular básico, por até **2 diárias consecutivas**. O limite de acionamentos é de **2 por vigência** no plano Completo e **3 por vigência** no plano Vip. O carro locado já possui seguro contra danos e terceiros, e, caso o cliente opte por veículo de categoria superior, a diferença de custo das diárias e da franquia será de sua responsabilidade. O serviço é exclusivo para veículos de passeio e pick-ups, válido apenas em território nacional, estando sujeito às condições da locadora. Para liberação, é necessário comprovar a pane por meio de socorro mecânico, reboque da Assistência 24h, orçamento da oficina ou boletim de ocorrência, sempre mediante contato prévio com a Central de Assistência 24h da seguradora."
+      },
+      "reboqueLimite": {
+        "valor": "Sinistro uso livre<br>Plano Básico: 1x pane<br>Plano Completo: 2x pane<br>Plano Vip: 3x pane",
+        "detalhes": "Manual do Segurado Zurich Automóvel versão Julho/2025 – Vigência a partir de 05/08/2025<br>Sinistro uso livre<br>Plano Básico: 1x pane<br>Plano Completo: 2x pane<br>Plano Vip: 3x pane"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, exceto contratar roda/pneus e teto solar",
+        "detalhes": "Utilizar customizar coberturas - Exceto contratar roda/pneus e teto solar"
+      }
+    },
+    {
+      "nome": "BRADESCO (990)",
+      "sraLataria": {
+        "valor": "Martelinho: Dano de até 5 pontos por peça<br>Lataria/Pintura: Será reparado somente um dano por peça",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025<br><strong>-Martelinho:</strong><br>O serviço pode ser utilizado até <strong>4 vezes por vigência da apólice</strong>, sendo que cada atendimento conta como uma utilização, independentemente da quantidade de serviços realizados. Em cada reparo, haverá **participação do segurado por peça reparada**, com limite de até **5 amassados por peça**; caso haja mais de cinco pontos na mesma peça, será cobrada uma nova participação do segurado.<br><strong>-Reparo Rápido:</strong><br>O serviço está limitado a <strong>2 utilizações por vigência da apólice</strong>, sendo que cada atendimento é considerado uma utilização, independentemente da quantidade de serviços realizados. Em cada uso, haverá **participação do segurado por peça reparada**, sendo permitido o reparo de **apenas um dano por peça**; caso existam múltiplos danos na mesma peça, será cobrada uma nova participação do segurado."
+      },
+      "sraParachoque": {
+        "valor": "Reparo ou Troca por um item novo",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025<br>A cobertura garante a **troca do para-choque** em casos de amassado, quebra, trinca ou deformação quando não for possível o reparo pela técnica de Reparo Rápido, além da **substituição de peças complementares** danificadas no mesmo evento, como molduras, grades, guarnições, guias, alma, espumas ou isopor de proteção interna, polainas, ponteiras e borrachões. Esse serviço só pode ser contratado em conjunto com o **Repare Fácil** (que inclui Super Martelinho – cláusula nº125 – e Reparo Rápido – cláusula nº126) e está limitado a <strong>1 acionamento a cada 12 meses de vigência da apólice.</strong>"
+      },
+      "sraRoda": {
+        "valor": "Troca por um item novo",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025<br>A cobertura garante o **reparo ou troca de rodas** (liga leve ou ferro) trincadas ou quebradas no aro ou disco por pancada exclusiva, bem como a **troca de pneus** em caso de ruptura, deformação ou rasgo da parede lateral pelo mesmo motivo. Também cobre a **substituição de peças do sistema de suspensão** quando houver danos simultâneos em roda ou pneu decorrentes de queda em buraco, incluindo componentes dianteiros (amortecedor, mola, coifa, batente, acoplamento, cubo, rolamento, manga de eixo, braço oscilante, braço de controle, tirante, junta esférica, barra estabilizadora, bucha, terminal de direção, braço axial e caixa de direção) e traseiros (amortecedor, mola, coifa, batente, acoplamento, cubo, rolamento, eixo traseiro, braço de controle, tirante, junta esférica, barra estabilizadora e bucha). Estão inclusos **balanceamento** em caso de troca de pneu/roda e **alinhamento de direção com balanceamento** quando houver substituição de peças da suspensão. Roda, pneu e suspensão podem ser reparados ou substituídos em conjunto dentro de um mesmo acionamento, limitado a <strong>1 acionamento por período de 12 meses de vigência da apólice.</strong>"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidro Protegido Premium",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Logomarca",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025"
+      },
+      "crAutomatico": {
+        "valor": "Contratar Carro Reserva Premium",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025<br>Veículo de passeio de porte médio ou Picapes leves 1.4 ou 1.6, completo e câmbio automático."
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "Sinistro uso livre<br>05x pane",
+        "detalhes": "Condições Contratuais - Seguro Auto - 20/08/2025<br>Em casos de Panes, Roubo/Furto: Até 05 (cinco) utilizações por vigência.<br>Em casos de Acidentes: Acionamentos ilimitados."
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Não, sem integração",
+        "detalhes": "Sem integração no SIGAS"
+      }
+    },
+    {
+      "nome": "PORTO (531)",
+      "sraLataria": {
+        "valor": "R$1.500,00",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.500,00",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Uso máximo 01 vez por vg<br>Apenas Reparo<br>REPARO RÁPIDO E SUPERMARTELINHO DE OURO"
+      },
+      "sraRoda": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidros",
+        "detalhes": "Contratar Vidros"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Vidros Livre Escolha",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>O serviço poderá ser executado por uma oficina referenciada, indicada pela seguradora, ou por uma oficina de livre escolha do segurado."
+      },
+      "crAutomatico": {
+        "valor": "Contratar Carro reserva Porte Médio",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Porte Médio: Carro nacional, 1.0 turbo, sem adaptação, com 4 portas, ar-condicionado, direção hidráulica, vidros e travas elétricas ou sedan automático. "
+      },
+      "crPane": {
+        "valor": "Contratar qualquer plano de Assistência<br>Incluso até 07 dias",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Somente quando a pane ocorrer em um raio de 50km de uma locadora referenciada."
+      },
+      "reboqueLimite": {
+        "valor": "Cláusula 31: 5x todos os eventos<br>Cláusula 32: 5x todos os eventos<br>Cláusula 33: <strong>Uso Livre todos os eventos</strong>",
+        "detalhes": "VERSÃO 136 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Cláusula 31: 5x todos os eventos<br>Cláusula 32: 5x todos os eventos<br>Cláusula 33: <strong>Uso Livre todos os eventos **DIFERENCIAL ÚNICO DA PORTO</strong>"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "AZUL (531)",
+      "sraLataria": {
+        "valor": "R$1.500,00",
+        "detalhes": "Versão 013 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Uso máximo 01 vez por vg"
+      },
+      "sraParachoque": {
+        "valor": "R$1.500,00",
+        "detalhes": "Versão 013 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Uso máximo 01 vez por vg<br>Apenas Reparo<br>REPARO RÁPIDO E SUPERMARTELINHO DE OURO"
+      },
+      "sraRoda": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidros Completos",
+        "detalhes": "Versão 013 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>VIDROS, FARÓIS E LANTERNAS E RETROVISORES<br>A franquia de teto solar será a mesma aplicada no para-brisa."
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Vidros Livre Escolha",
+        "detalhes": "a informar"
+      },
+      "crAutomatico": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "Plano 200km: 3x todos os eventos<br>Plano 500km: 3x todos os eventos<br>Plano 1000km: 3x todos os eventos<br>Plano Ilimitado: 4x todos os eventos",
+        "detalhes": "Versão 013 - MANUAL DO SEGURADO E CONDIÇÕES GERAIS AUTOMÓVEL<br>Plano 200km: 3x todos os eventos<br>Plano 500km: 3x todos os eventos<br>Plano 1000km: 3x todos os eventos<br><strong>Plano Ilimitado: 4x todos os eventos</strong>"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    },
+    {
+      "nome": "EZZE (3)",
+      "sraLataria": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "sraParachoque": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "sraRoda": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "vidrosTeto": {
+        "valor": "Contratar Vidros VIP Teto Solar",
+        "detalhes": "Guia de Serviços Automóvel e Auto Frota – Maio 2025 – Vigência: a partir de 23/05/2025"
+      },
+      "vidrosLogomarca": {
+        "valor": "Contratar Vidros Livre Escolha",
+        "detalhes": "Guia de Serviços Automóvel e Auto Frota – Maio 2025 – Vigência: a partir de 23/05/2025<br>A existência da logomarca do fabricante só é prevista em caso da contratação da Plano LIVRE ESCOLHA, quando os vidros possuirão a marca original do fabricante."
+      },
+      "crAutomatico": {
+        "valor": "Contratar Carro Reserva VIP",
+        "detalhes": "Guia de Serviços Automóvel e Auto Frota – Maio 2025 – Vigência: a partir de 23/05/2025<br>Configuração “Passeio Executivo”, com motorização ≥ 1.4 Turbo ou ≥ 1.8 Aspirado, com câmbio automático, direção hidráulica, vidros elétricos e ar condicionado."
+      },
+      "crPane": {
+        "valor": "Sem Cobertura",
+        "detalhes": "Sem Cobertura"
+      },
+      "reboqueLimite": {
+        "valor": "Plano Essencial: 02x todos os eventos<br>Plano Premium: 04x todos os eventos",
+        "detalhes": "Guia de Serviços Automóvel e Auto Frota – Maio 2025 – Vigência: a partir de 23/05/2025<br>Plano Essencial: 500km 02x todos os eventos<br>Plano Premium: 2000km 04x todos os eventos"
+      },
+      "reboqueTaxi": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueChaveiro": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "reboqueHotel": {
+        "valor": "Confirmando",
+        "detalhes": "a informar"
+      },
+      "vendasSigas": {
+        "valor": "Sim, todos os adicionais",
+        "detalhes": "Utilizar customizar coberturas"
+      }
+    }
+  ]
+}

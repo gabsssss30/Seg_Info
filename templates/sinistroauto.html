@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+    <meta charset="UTF-8">
+    <title>Cases Sinistro Automóvel</title>
+    <link rel="icon" href="/static/favicon.ico" type="image/png">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Roboto -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header {
+            background-color: #1565c0;
+            color: #fff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        }
+
+        .comparison-table {
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow-x: auto; /* 👈 scroll lateral */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+
+        .comparison-table th,
+        .comparison-table td {
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .comparison-table th {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .comparison-table td {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background-color: #f1f3f5;
+        }
+
+        .section-title {
+            background-color: #1565c0 !important;
+        }
+
+        .seguradora-cell {
+            font-weight: bold;
+            background-color: #e2e3e5;
+        }
+
+        .nao-ha {
+            color: #dc3545;
+            font-style: italic;
+        }
+
+        .sim {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .btn-back {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-back svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="mb-1">CASES SINISTRO AUTO</h1>
+        <p class="mb-0">Periodo Estudado de 2022 à 2025</p>
+    </div>
+
+    <div class="table-responsive comparison-table">
+        <table class="table table-bordered table-hover mb-0" style="min-width: 1200px;">
+            <thead>
+            <tr>
+                <th rowspan="2">Detalhes</th>
+                <th colspan="6" class="section-title">Segurado</th>
+                <th colspan="3" class="section-title">Terceiros</th>
+            </tr>
+            <tr>
+                <th class="section-title">Roubo</th>
+                <th class="section-title">Furto</th>
+                <th class="section-title">Colisão Parcial</th>
+                <th class="section-title">Colisão Total</th>
+                <th class="section-title">Incêndio</th>
+                <th class="section-title">Acidentes Pessoais de Passageiros</th>
+
+                <th class="section-title">RCF - Danos Materiais</th>
+                <th class="section-title">RCF - Danos Corporais</th>
+                <th class="section-title">RCF - Danos Morais</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="seguradora-cell">SEGURADORA</td>
+                <td>HDI SEGUROS</td>
+                <td>HDI SEGUROS</td>
+                <td>TOKIO MARINE</td>
+                <td>TOKIO MARINE</td>
+                <td>PORTO SEGURO</td>
+                <td>-</td>
+                <td>TOKIO MARINE</td>
+                <td>TOKIO MARINE</td>
+                <td>HDI SEGUROS</td>
+            </tr>
+            <tr>
+                <td class="seguradora-cell">DESCRIÇÃO</td>
+                <td>Dois indivíduos em uma moto abordaram o segurado com arma de fogo. Um dos meliantes levou o veículo, enquanto o outro permaneceu na moto.</td>
+                <td>Veículo estava estacionado na via citada. A segurada estava na Praia da Paciência e, ao retornar por volta das 13h, percebeu que o veículo havia sido furtado. Relata que outros furtos ocorreram na mesma via no mesmo dia. A PM confirmou a ocorrência de outros casos semelhantes.</td>
+                <td>Veículo de terceiro saiu de um bairro, entrou na BR e cortou a frente do segurado, causando a colisão.</td>
+                <td>Pneus traseiros estouraram em curva, fazendo o veículo colidir em uma mureta, lado do motorista.</td>
+                <td>O veículo estava parado no local informado quando, repentinamente, começou a pegar fogo na parte dianteira. O incêndio iniciou-se no motor e rapidamente se espalhou, consumindo o carro por completo.</td>
+                <td>-</td>
+                <td>Esposa do segurado sinalizou para conversão à esquerda. Um motociclista, no mesmo sentido, não conseguiu frear e colidiu com o veículo segurado.</td>
+                <td>Fraturas no fêmur e na mão direita. Passou por cirurgia, ficou 6 dias hospitalizado e após isso ficou em repouso.</td>
+                <td>Terceiro trafegava em via quando teve sua trajetória interceptada por veículo segurado que saía da Rua Granito. Ocorreu colisão, o terceiro caiu e sofreu fratura no tornozelo direito.</td>
+            </tr>
+            <tr>
+                <td class="seguradora-cell">VEÍCULO</td>
+                <td>CHEV ONIX</td>
+                <td>HONDA WR-V</td>
+                <td>FIAT STRADA FREEDOM</td>
+                <td>VW AMAROK</td>
+                <td>VW GOL</td>
+                <td>-</td>
+                <td>Kawasaki Z900</td>
+                <td class="nao-ha">DANO IMATERIAL</td>
+                <td class="nao-ha">DANO IMATERIAL</td>
+            </tr>
+            <tr>
+                <td class="seguradora-cell">OCORRÊNCIA</td>
+                <td>0110431XXXX2438</td>
+                <td>0110431XXXX5313</td>
+                <td>47XXX25</td>
+                <td>46XXX31</td>
+                <td>531XXXXXX7830</td>
+                <td>-</td>
+                <td>46XXX52</td>
+                <td>46XXX52</td>
+                <td>0110453XXXX2127</td>
+            </tr>
+            <tr>
+                <td class="seguradora-cell">INDENIZAÇÃO</td>
+                <td>Pago FIPE e Quitado Alienação</td>
+                <td>Pago FIPE e Quitado IPVA Atrasado</td>
+                <td>Reparos Pagos pela CIA</td>
+                <td>Pago FIPE e Quitado Alienação</td>
+                <td>Pago FIPE</td>
+                <td>-</td>
+                <td>Pago FIPE (Terceiro)</td>
+                <td>Pago 150 mil Reais(Não específicado fins)</td>
+                <td>Pago 50 mil Reais</td>
+            </tr>
+            <tr>
+                <td class="seguradora-cell">PARECER ESPECIAL</td>
+                <td>SEM PARECER</td>
+                <td>SEM PARECER</td>
+                <td>Conseguiu isenção da franquia por possuir registro fotográfico e testemunhas (contatos fornecidos), além de que fez reparos na concessionária FIAT.</td>
+                <td>SEM PARECER</td>
+                <td>SEM PARECER</td>
+                <td>-</td>
+                <td>SEM PARECER</td>
+                <td>Regulação do Sinistro feita por empresa especializada na área medicinal</td>
+                <td>HDI classificou como dano corporal, mas por relato do segurado e análise do corretor pode ser considerado dano moral pois houve ação judicial movida pelo terceiro.</td>
+            </tr>
+            </tr>
+        </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p><strong>Nota:</strong> As informações utilizadas são de casos reais. Consulte sempre as condições específicas de cada seguradora para confirmar os benefícios e coberturas.</p>
+    </div>
+
+    <a href="/" class="btn btn-outline-secondary btn-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        Voltar à página inicial
+    </a>
+
+</body>
+</html>

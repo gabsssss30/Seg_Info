@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SegNet</title>
+    <link rel="icon" href="/static/favicon.ico" type="image/png">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background-color: #1565c0;
+            color: #fff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        }
+        .comparison-table {
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .comparison-table th, .comparison-table td {
+            font-size: 14px;
+            vertical-align: top;
+            padding: 12px;
+        }
+        .comparison-table th {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+        }
+        .comparison-table td {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+        }
+        .comparison-table tr:nth-child(even) td {
+            background-color: #f1f3f5;
+        }
+        .section-title {
+            background-color: #1565c0 !important;
+            color: #fff;
+            text-align: center;
+        }
+        .role-cell {
+            font-weight: bold;
+            background-color: #e2e3e5;
+            width: 120px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: auto;
+            padding: 20px 0;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        .footer-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-back svg {
+            transition: transform 0.3s ease;
+        }
+        .btn-back:hover svg {
+            transform: translateX(-4px);
+        }
+        
+        /* Botão Seguradoras */
+        .btn-seguradoras {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: linear-gradient(145deg, #1565c0, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(21, 101, 192, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-seguradoras:hover {
+            background: linear-gradient(145deg, #0d47a1, #08367e);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(21, 101, 192, 0.4);
+            color: white;
+        }
+        .btn-seguradoras:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(21, 101, 192, 0.3);
+        }
+        
+        /* Ajuste para dispositivos móveis */
+        @media (max-width: 768px) {
+            .footer-buttons {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .btn-back, .btn-seguradoras {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="mb-1">ASSISTÊNCIAS DE SEGURO AUTO</h1>
+        <p class="mb-0">Definições e Informações Gerais</p>
+    </div>
+    
+    <div class="table-responsive comparison-table">
+        <table class="table table-bordered table-hover mb-0">
+            <thead>
+                <tr>
+                    <th rowspan="2">Assistência</th>
+                    <th class="section-title">Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+    <td class="role-cell">Vidros</td>
+    <td>Seguradora efetua reparos em caso de quebra dos vidros conforme contratação. Danos por tempo de uso ou roubo estão excluídos.</td>
+</tr>
+<tr>
+    <td class="role-cell">Pequenos Reparos</td>
+    <td>Seguradora efetua reparos na lataria como pintura contra arranhões ou martelinho de ouro para desamassar lataria. Eventos em que haja terceiros envolvidos não terá cobertura pois será considerado sinistro.</td>
+</tr>
+<tr>
+    <td class="role-cell">Reboque</td>
+    <td>Seguradora efetua assistência com rebocamento do veículo na quilometragem conforme contratação em casos de batida/incêndio no qual não haja possibilidade de locomoção do veículo ou em caso de pane. Algumas seguradoras também oferecem içamento caso o veículo caia em uma vala.</td>
+</tr>
+<tr>
+    <td class="role-cell">Hospedagem</td>
+    <td>Se o veículo não puder circular por pane, acidente, incêndio, roubo ou furto, e não houver transporte alternativo, a seguradora cobre diárias de hotel para o número oficial de passageiros do carro.</td>
+</tr>
+<tr>
+    <td class="role-cell">Chaveiro</td>
+    <td>Se houver perda, extravio, esquecimento ou quebra da chave, a seguradora envia chaveiro, incluindo deslocamento e confecção de chave, se possível.</td>
+</tr>
+<tr>
+    <td class="role-cell">Táxi</td>
+    <td>A seguradora disponibiliza transporte para o domicílio ou outro destino indicado quando o veículo for rebocado ou roubado/furtado.</td>
+</tr>
+<tr>
+    <td class="role-cell">Carro Reserva</td>
+    <td>Seguradora disponibiliza, conforme contratação, diárias de aluguel de carro em decorrência de sinistro coberto pela apólice de seguro. Em algumas seguradoras também é disponibilizado em caso de pane onde o veículo precise de reparos.</td>
+</tr>
+
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Nota:</strong> Informações gerais sobre assistências de seguro automóvel. Consulte sempre as condições específicas de cada seguradora.</p>
+        
+        <div class="footer-buttons">
+            <a href="/" class="btn btn-outline-secondary btn-back">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                </svg>
+                Voltar à página inicial
+            </a>
+            
+            <a href="/limitesauto24hrs" class="btn-seguradoras">
+                Seguradoras e Diferenciais
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 2.5A1.5 1.5 0 0 1 1.5 1h11A1.5 1.5 0 0 1 14 2.5v10.528c0 .3-.05.654-.238.972h.738a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 1 1 0v9a1.5 1.5 0 0 1-1.5 1.5H1.497A1.497 1.497 0 0 1 0 13.5v-11zM12 14c.37 0 .654-.211.853-.441.092-.106.147-.279.147-.531V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5v11c0 .278.223.5.497.5H12z"/>
+                    <path d="M2 3h10v2H2V3zm0 3h4v3H2V6zm0 4h4v1H2v-1zm0 2h4v1H2v-1zm5-6h2v1H7V6zm3 0h2v1h-2V6zM7 8h2v1H7V8zm3 0h2v1h-2V8zm-3 2h2v1H7v-1zm3 0h2v1h-2v-1zm-3 2h2v1H7v-1zm3 0h2v1h-2v-1z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

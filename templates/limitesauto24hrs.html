@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SegNet</title>
+    <link rel="icon" href="/static/favicon.ico" type="image/png">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Animate.css para animações -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Seus estilos CSS permanecem os mesmos */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+        }
+        .header {
+            background-color: #1565c0;
+            color: #fff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        }
+        .comparison-table {
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .comparison-table th, .comparison-table td {
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        .comparison-table th {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+        .comparison-table td {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+        }
+        .comparison-table tr:nth-child(even) td {
+            background-color: #f1f3f5;
+        }
+        .section-title {
+            background-color: #1565c0 !important;
+        }
+        .seguradora-cell {
+            font-weight: bold;
+            background-color: #e2e3e5;
+        }
+        .nao-ha {
+            color: #dc3545;
+            font-style: italic;
+        }
+        .sim {
+            color: #198754;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        .btn-back {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-back svg {
+            transition: transform 0.3s ease;
+        }
+        .btn-back:hover svg {
+            transform: translateX(-4px);
+        }
+        
+        /* Novos estilos para cards e botões de visualização */
+        .view-toggle {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .view-toggle button {
+            margin: 0 5px;
+        }
+        .card-container {
+            display: none;
+            margin-top: 20px;
+        }
+        .seguradora-card {
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .seguradora-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            background-color: #1565c0;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+        .card-body {
+            padding: 15px;
+            background-color: #fff;
+        }
+        .card-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .card-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .card-section-title {
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+        
+        /* Estilos para os botões de expansão */
+        .expand-button {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+        }
+        .expand-button:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.1);
+        }
+        
+        /* Modal personalizado */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s ease;
+        }
+        .modal-close:hover {
+            color: #1565c0;
+        }
+        .modal-title {
+            color: #1565c0;
+            margin-bottom: 15px;
+            padding-right: 30px;
+        }
+        .modal-body {
+            line-height: 1.6;
+        }
+        
+        /* Animações personalizadas */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .animate-slide-in-up {
+            animation: slideInUp 0.5s ease forwards;
+        }
+        
+        /* Loading indicator */
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1565c0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header animate-slide-in-up">
+        <h1 class="mb-1">LIMITES ASSISTÊNCIAS AUTO INDIVIDUAL</h1>
+        <p class="mb-0" id="dataAtualizacao">Carregando...</p>
+    </div>
+
+    <!-- Botões de alternância entre visualizações -->
+    <div class="view-toggle animate-fade-in">
+        <button id="btnTableView" class="btn btn-primary">Visualizar como Tabela</button>
+        <button id="btnCardView" class="btn btn-outline-primary">Visualizar como Cards</button>
+    </div>
+
+    <!-- Container dos Cards -->
+    <div id="cardContainer" class="card-container">
+        <div class="row" id="cardsRow">
+            <!-- Cards serão inseridos aqui via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Tabela original -->
+    <div id="tableContainer" class="table-responsive comparison-table">
+        <div class="loading" id="tableLoading">
+            <div class="spinner"></div>
+            <p>Carregando dados...</p>
+        </div>
+        <table class="table table-bordered table-hover mb-0" style="min-width: 1200px; display: none;" id="dataTable">
+            <thead>
+                <tr>
+                    <th rowspan="2">Seguradora(Produto)</th>
+                    <th colspan="3" class="section-title">SRA (Serviço de Reparação Automóvel)</th>
+                    <th colspan="2" class="section-title">Vidros</th>
+                    <th colspan="2" class="section-title">Carro Reserva</th>
+                    <th colspan="4" class="section-title">Reboque e Especiais</th>
+                    <th colspan="1" class="section-title">Vendas</th>
+                </tr>
+                <tr>
+                    <th class="section-title">Lataria/Pintura/Martelinho</th>
+                    <th class="section-title">Parachoque</th>
+                    <th class="section-title">Roda/Pneus</th>
+                    <th class="section-title">Teto Solar</th>
+                    <th class="section-title">Logomarca</th>
+                    <th class="section-title">Carro Reserva Automático</th>
+                    <th class="section-title">Carro Reserva Pane</th>
+                    <th class="section-title">Limite Usos Guincho</th>
+                    <th class="section-title">Taxi</th>
+                    <th class="section-title">Chaveiro</th>
+                    <th class="section-title">Hotel</th>
+                    <th class="section-title">Disponível para contratar no SIGAS?</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dados serão inseridos aqui via JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal para exibir informações detalhadas -->
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Nota:</strong> As informações estão atualizadas conforme condições gerais de setembro/2025. Consulte sempre as condições específicas de cada seguradora para confirmar os benefícios.</p>
+    </div>
+
+    <a href="/" class="btn btn-outline-secondary btn-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+        </svg>
+        Voltar à página inicial
+    </a>
+
+    <script>
+        // Variável global para armazenar os dados
+        let seguradorasData = null;
+
+        // Função para carregar os dados do arquivo JSON
+        async function carregarDados() {
+            try {
+                const response = await fetch('static/seguradoras.json');
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar dados');
+                }
+                const data = await response.json();
+                seguradorasData = data;
+                
+                // Atualizar a data de atualização no cabeçalho
+                document.getElementById('dataAtualizacao').textContent = `Atualizado em ${data.atualizacao}`;
+                
+                // Gerar a tabela
+                gerarTabela();
+                
+                // Esconder o indicador de carregamento e mostrar a tabela
+                document.getElementById('tableLoading').style.display = 'none';
+                document.getElementById('dataTable').style.display = 'table';
+                
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                document.getElementById('tableLoading').innerHTML = '<p>Erro ao carregar os dados. Por favor, tente novamente.</p>';
+            }
+        }
+
+        // Função para gerar a tabela com os dados
+        function gerarTabela() {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            seguradorasData.seguradoras.forEach(seguradora => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td class="seguradora-cell">${seguradora.nome}</td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Lataria/Pintura/Martelinho - ${seguradora.nome}" data-content="${seguradora.sraLataria.detalhes}">+</button>
+                            <div class="info-text">${seguradora.sraLataria.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Parachoque - ${seguradora.nome}" data-content="${seguradora.sraParachoque.detalhes}">+</button>
+                            <div class="info-text">${seguradora.sraParachoque.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Roda/Pneus - ${seguradora.nome}" data-content="${seguradora.sraRoda.detalhes}">+</button>
+                            <div class="info-text">${seguradora.sraRoda.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Teto Solar - ${seguradora.nome}" data-content="${seguradora.vidrosTeto.detalhes}">+</button>
+                            <div class="info-text">${seguradora.vidrosTeto.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Logomarca - ${seguradora.nome}" data-content="${seguradora.vidrosLogomarca.detalhes}">+</button>
+                            <div class="info-text">${seguradora.vidrosLogomarca.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Carro Reserva Automático - ${seguradora.nome}" data-content="${seguradora.crAutomatico.detalhes}">+</button>
+                            <div class="info-text">${seguradora.crAutomatico.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Carro Reserva Pane - ${seguradora.nome}" data-content="${seguradora.crPane.detalhes}">+</button>
+                            <div class="info-text">${seguradora.crPane.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Limite Usos Guincho - ${seguradora.nome}" data-content="${seguradora.reboqueLimite.detalhes}">+</button>
+                            <div class="info-text">${seguradora.reboqueLimite.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Taxi - ${seguradora.nome}" data-content="${seguradora.reboqueTaxi.detalhes}">+</button>
+                            <div class="info-text">${seguradora.reboqueTaxi.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Chaveiro - ${seguradora.nome}" data-content="${seguradora.reboqueChaveiro.detalhes}">+</button>
+                            <div class="info-text">${seguradora.reboqueChaveiro.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Hotel - ${seguradora.nome}" data-content="${seguradora.reboqueHotel.detalhes}">+</button>
+                            <div class="info-text">${seguradora.reboqueHotel.valor}</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="info-with-button">
+                            <button class="expand-button" data-title="Disponível no SIGAS - ${seguradora.nome}" data-content="${seguradora.vendasSigas.detalhes}">+</button>
+                            <div class="info-text">${seguradora.vendasSigas.valor}</div>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Adicionar event listeners aos botões de expansão na tabela
+            adicionarEventListenersExpansao();
+        }
+
+        // Função para criar os cards
+        function criarCards() {
+            const cardsRow = document.getElementById('cardsRow');
+            cardsRow.innerHTML = '';
+            
+            if (!seguradorasData) return;
+            
+            seguradorasData.seguradoras.forEach(seguradora => {
+                const cardCol = document.createElement('div');
+                cardCol.className = 'col-md-6 col-lg-4';
+                
+                const cardHTML = `
+                    <div class="seguradora-card">
+                        <div class="card-header">${seguradora.nome}</div>
+                        <div class="card-body">
+                            <div class="card-section">
+                                <div class="card-section-title">SRA - Lataria/Pintura/Martelinho</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Lataria/Pintura/Martelinho - ${seguradora.nome}" data-content="${seguradora.sraLataria.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.sraLataria.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">SRA - Parachoque</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Parachoque - ${seguradora.nome}" data-content="${seguradora.sraParachoque.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.sraParachoque.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">SRA - Roda/Pneus</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Roda/Pneus - ${seguradora.nome}" data-content="${seguradora.sraRoda.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.sraRoda.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Vidros - Teto Solar</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Teto Solar - ${seguradora.nome}" data-content="${seguradora.vidrosTeto.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.vidrosTeto.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Vidros - Logomarca</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Logomarca - ${seguradora.nome}" data-content="${seguradora.vidrosLogomarca.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.vidrosLogomarca.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Carro Reserva - Automático</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Carro Reserva Automático - ${seguradora.nome}" data-content="${seguradora.crAutomatico.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.crAutomatico.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Carro Reserva - Pane</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Carro Reserva Pane - ${seguradora.nome}" data-content="${seguradora.crPane.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.crPane.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Reboque - Limite Usos Guincho</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Limite Usos Guincho - ${seguradora.nome}" data-content="${seguradora.reboqueLimite.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.reboqueLimite.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Reboque - Taxi</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Taxi - ${seguradora.nome}" data-content="${seguradora.reboqueTaxi.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.reboqueTaxi.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Reboque - Chaveiro</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Chaveiro - ${seguradora.nome}" data-content="${seguradora.reboqueChaveiro.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.reboqueChaveiro.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Reboque - Hotel</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Hotel - ${seguradora.nome}" data-content="${seguradora.reboqueHotel.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.reboqueHotel.valor}</div>
+                                </div>
+                            </div>
+                            <div class="card-section">
+                                <div class="card-section-title">Vendas - Disponível no SIGAS</div>
+                                <div class="info-with-button">
+                                    <button class="expand-button" data-title="Disponível no SIGAS - ${seguradora.nome}" data-content="${seguradora.vendasSigas.detalhes}">+</button>
+                                    <div class="info-text">${seguradora.vendasSigas.valor}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                cardCol.innerHTML = cardHTML;
+                cardsRow.appendChild(cardCol);
+            });
+            
+            // Adicionar event listeners aos botões de expansão nos cards
+            adicionarEventListenersExpansao();
+        }
+
+                // Função para adicionar event listeners aos botões de expansão
+        function adicionarEventListenersExpansao() {
+            document.querySelectorAll('.expand-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const title = button.getAttribute('data-title');
+                    const content = button.getAttribute('data-content');
+                    
+                    document.getElementById('modalTitle').textContent = title;
+                    document.getElementById('modalBody').innerHTML = content;
+                    
+                    document.getElementById('infoModal').classList.add('active');
+                });
+            });
+        }
+
+        // Fechar modal
+        document.getElementById('modalClose').addEventListener('click', () => {
+            document.getElementById('infoModal').classList.remove('active');
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                document.getElementById('infoModal').classList.remove('active');
+            }
+        });
+
+        // Alternar visualização (Tabela <-> Cards)
+        document.getElementById('btnTableView').addEventListener('click', () => {
+            document.getElementById('tableContainer').style.display = 'block';
+            document.getElementById('cardContainer').style.display = 'none';
+            document.getElementById('btnTableView').classList.add('btn-primary');
+            document.getElementById('btnTableView').classList.remove('btn-outline-primary');
+            document.getElementById('btnCardView').classList.remove('btn-primary');
+            document.getElementById('btnCardView').classList.add('btn-outline-primary');
+        });
+
+        document.getElementById('btnCardView').addEventListener('click', () => {
+            document.getElementById('cardContainer').style.display = 'block';
+            document.getElementById('tableContainer').style.display = 'none';
+            document.getElementById('btnCardView').classList.add('btn-primary');
+            document.getElementById('btnCardView').classList.remove('btn-outline-primary');
+            document.getElementById('btnTableView').classList.remove('btn-primary');
+            document.getElementById('btnTableView').classList.add('btn-outline-primary');
+            
+            // Gera os cards se ainda não foi feito
+            criarCards();
+        });
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarDados();
+        });
+    </script>
+</body>
+</html>

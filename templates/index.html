@@ -1,19 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+<meta charset="UTF-8">
+<title>CMS Seguradoras</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
 
-<body>
-    <div class="App">
-        <header class="App-header">
-            <img src="{{ url_for('static', filename='Octocat.png') }}" class="App-logo" alt="logo" />
-            <p>
-                GitHub Codespaces <span class="heart">♥️</span> Flask
-            </p>
-            <p class="small">
-                Edit <code>templates/index.html</code> and refresh to see your changes!
-            </p>
-        </header>
+<h3>📋 CMS – Seguradoras</h3>
+
+<div id="conteudo"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalEdit">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="titulo"></h5>
+      </div>
+      <div class="modal-body">
+        <input id="valor" class="form-control mb-2" placeholder="Valor">
+        <textarea id="detalhes" class="form-control" rows="6"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvar()">Salvar</button>
+      </div>
     </div>
-</body>
+  </div>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let dados, segAtual, campoAtual;
+
+fetch("/api/dados")
+.then(r => r.json())
+.then(j => {
+  dados = j;
+  render();
+});
+
+const mapa = {
+  sraLataria: "SRA - Lataria",
+  sraParachoque: "SRA - Para-choque",
+  sraRoda: "SRA - Roda",
+  vidrosTeto: "Vidros - Teto",
+  vidrosLogomarca: "Vidros - Logomarca",
+  crAutomatico: "Carro Reserva - Automático",
+  crPane: "Carro Reserva - Pane",
+  reboqueLimite: "Reboque - Limite",
+  reboqueTaxi: "Reboque - Táxi",
+  reboqueChaveiro: "Reboque - Chaveiro",
+  reboqueHotel: "Reboque - Hotel",
+  vendasSigas: "Vendas - SIGAS"
+};
+
+function render() {
+  const div = document.getElementById("conteudo");
+  div.innerHTML = "";
+
+  dados.seguradoras.forEach((s, i) => {
+    let html = `<div class="card mb-3">
+      <div class="card-header fw-bold">${s.nome}</div>
+      <div class="card-body">`;
+
+    Object.keys(mapa).forEach(c => {
+      if (s[c]) {
+        html += `
+        <div class="border rounded p-2 mb-2">
+          <div class="fw-semibold">${mapa[c]}</div>
+          <small>${s[c].valor}</small>
+          <button class="btn btn-sm btn-outline-primary float-end"
+            onclick="editar(${i}, '${c}')">Editar</button>
+        </div>`;
+      }
+    });
+
+    html += "</div></div>";
+    div.innerHTML += html;
+  });
+}
+
+function editar(seg, campo) {
+  segAtual = seg;
+  campoAtual = campo;
+  const c = dados.seguradoras[seg][campo];
+
+  document.getElementById("titulo").innerText = mapa[campo];
+  document.getElementById("valor").value = c.valor;
+  document.getElementById("detalhes").value = c.detalhes;
+
+  new bootstrap.Modal(document.getElementById("modalEdit")).show();
+}
+
+function salvar() {
+  fetch("/api/editar", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      seg: segAtual,
+      campo: campoAtual,
+      valor: document.getElementById("valor").value,
+      detalhes: document.getElementById("detalhes").value
+    })
+  }).then(() => location.reload());
+}
+</script>
+</body>
 </html>

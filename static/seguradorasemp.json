@@ -1,0 +1,169 @@
+{
+  "atualizacao": "novembro de 2025",
+  "colunas": {
+    "predial": {
+      "encanador": "Encanador",
+      "eletricista": "Eletricista",
+      "vidraceiro": "Vidraceiro",
+      "chaveiro": "Chaveiro"
+    },
+    "limpeza": {
+      "limpeza_caixa_dagua": "Limpeza de caixa d'água",
+      "limpeza_placa_solar": "Limpeza de placa solar",
+      "limpeza_ar_condicionado": "Limpeza/conserto de ar condicionado"
+    },
+    "ambiental": {
+      "desinsetizacao_desratizacao": "Desinsetização / Desratização"
+    },
+    "extras": {
+      "cacamba_entulho": "Caçamba para entulho",
+      "conserto_linha_branca": "Conserto Linha Branca"
+    },
+    "vendas": {
+      "disponivel_sigas": "Disponível para contratar no SIGAS?"
+    }
+  },
+  "seguradoras": [
+    {
+      "nome": "TOKIO (180)",
+      "encanador": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "eletricista": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "vidraceiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "chaveiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_caixa_dagua": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_placa_solar": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_ar_condicionado": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "desinsetizacao_desratizacao": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "cacamba_entulho": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "conserto_linha_branca": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "disponivel_sigas": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      }
+    },
+    {
+      "nome": "HDI (431 Auto Perfil)",
+      "encanador": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "eletricista": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "vidraceiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "chaveiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_caixa_dagua": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_placa_solar": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_ar_condicionado": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "desinsetizacao_desratizacao": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "cacamba_entulho": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "conserto_linha_branca": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "disponivel_sigas": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      }
+    },
+    {
+      "nome": "ALLIANZ (Individual)",
+      "encanador": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "eletricista": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "vidraceiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "chaveiro": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_caixa_dagua": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_placa_solar": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "limpeza_ar_condicionado": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "desinsetizacao_desratizacao": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "cacamba_entulho": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "conserto_linha_branca": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      },
+      "disponivel_sigas": {
+        "valor": "XXX",
+        "detalhes": "XXX"
+      }
+    }
+  ]
+}
